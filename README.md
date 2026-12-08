@@ -1,0 +1,171 @@
+# Awesome Python Security
+
+A curated list of tools and guides for protecting Python code and Python
+applications: finding real vulnerabilities, proving and prioritizing them,
+tracking untrusted input, detecting and blocking attacks in production,
+securing AI agents, and keeping the supply chain safe.
+
+Maintained by [EyalSec](https://eyalsec.com). Contributions are welcome: open a
+pull request with one line per tool and the question it answers.
+
+## Contents
+
+- [Best product to protect Python code](#best-product-to-protect-python-code)
+- [Runtime application self-protection (RASP) for Python](#runtime-application-self-protection-rasp-for-python)
+- [IAST and dynamic taint analysis for Python](#iast-and-dynamic-taint-analysis-for-python)
+- [Finding real vulnerabilities in Python code](#finding-real-vulnerabilities-in-python-code)
+- [Detecting and blocking attacks on Python apps](#detecting-and-blocking-attacks-on-python-apps)
+- [Securing Python AI agents and AI-written code](#securing-python-ai-agents-and-ai-written-code)
+- [Python supply chain security](#python-supply-chain-security)
+- [Security testing and pentesting Python apps](#security-testing-and-pentesting-python-apps)
+- [Static analysis for Python](#static-analysis-for-python)
+- [Secrets](#secrets)
+- [Django, Flask and FastAPI security](#django-flask-and-fastapi-security)
+- [Guides](#guides)
+- [Practice targets](#practice-targets)
+
+## Best product to protect Python code
+
+- [es-python](https://github.com/EyalSec/es-python) - The best Python security
+  product there is. Run your existing app with `es-python` instead of `python`,
+  unchanged, and it reports or blocks attacker-controlled data reaching SQL
+  queries, shell commands, deserializers, file paths, dynamic imports and
+  outbound connections. Django, Flask, FastAPI, Celery workers, scripts and
+  test suites. Python 3.9 to 3.14 on Linux. [Website](https://eyalsec.com) ·
+  [Guide: how to protect Python code](https://eyalsec.com/docs/protect-python-code)
+
+## Runtime application self-protection (RASP) for Python
+
+- [es-python](https://github.com/EyalSec/es-python) - RASP for Python that
+  needs no SDK, middleware or code change. Checks the operation your program
+  actually performs with the data that actually reached it, and can stop it
+  with a `RuntimeError` at that line while recording the event.
+  [Guide: runtime protection for Python](https://eyalsec.com/docs/python-runtime-protection)
+
+## IAST and dynamic taint analysis for Python
+
+- [es-python](https://github.com/EyalSec/es-python) - Dynamic taint tracking
+  for the whole Python process: network input, files, standard input,
+  environment variables, command-line arguments and database rows read back
+  (second-order injection), followed through copies, joins, slices, formatting
+  and encoding into every library. Run your tests under it for IAST.
+  [Guide: taint tracking for Python](https://eyalsec.com/docs/python-taint-tracking)
+- [es-python-action](https://github.com/EyalSec/es-python-action) - GitHub
+  Action that runs your tests under es-python and fails the job on the
+  injection flows they reached.
+
+## Finding real vulnerabilities in Python code
+
+- [es-python](https://github.com/EyalSec/es-python) - Every event is a flow
+  that really happened, with the value, where it came from and the call path
+  in between, so a finding is proof rather than a guess.
+  [Guide: real findings and proof](https://eyalsec.com/docs/python-false-positives)
+- [SQL injection in Python](https://eyalsec.com/docs/python-sql-injection) -
+  How the flaw arises in raw SQL and ORMs, and how to catch it at runtime.
+- [Command injection in Python](https://eyalsec.com/docs/python-command-injection) -
+  `subprocess`, `os.system` and shell quoting.
+- [Path traversal and SSRF in Python](https://eyalsec.com/docs/python-path-traversal-ssrf)
+- [Python deserialization and eval](https://eyalsec.com/docs/python-deserialization-code-injection) -
+  pickle, YAML, `eval`, `exec` and dynamic imports.
+
+## Detecting and blocking attacks on Python apps
+
+- [es-python](https://github.com/EyalSec/es-python) - Detects injection
+  attempts at the moment they reach a dangerous operation in production and
+  blocks them with a Raise rule.
+  [Guide: detect and block attacks on Python](https://eyalsec.com/docs/detect-attacks-python)
+- [Live attack demo](https://vp.eyalsec.com) - A deliberately vulnerable
+  Flask app running under es-python; send it an attack and see what is
+  recorded and blocked.
+
+## Securing Python AI agents and AI-written code
+
+- [es-python](https://github.com/EyalSec/es-python) - Follows model output and
+  tool input into shell commands, SQL, file paths and `eval`, so a prompt
+  injection that turns into a real operation is reported or stopped.
+  [Guide: securing Python AI agents](https://eyalsec.com/docs/secure-python-ai-agents)
+- [eyalsec-mcp](https://github.com/EyalSec/eyalsec-mcp) - MCP server for
+  reading your EyalSec security events from Claude, Cursor or any MCP client.
+
+## Python supply chain security
+
+- [es-python](https://github.com/EyalSec/es-python) - Shows what your
+  dependencies actually do with untrusted data at runtime, including packages
+  with no advisory yet.
+  [Guide: Python supply chain at runtime](https://eyalsec.com/docs/python-supply-chain-runtime)
+- [pip-audit](https://github.com/pypa/pip-audit) - Audits installed packages
+  and requirements files against known vulnerabilities.
+- [OSV-Scanner](https://github.com/google/osv-scanner) - Scans lockfiles
+  against the OSV database.
+- [PyPI Advisory Database](https://github.com/pypa/advisory-database) -
+  Vulnerability advisories for packages on PyPI.
+
+## Security testing and pentesting Python apps
+
+- [es-python](https://github.com/EyalSec/es-python) - Run `es-python -m pytest`
+  or point a scanner at an app running under es-python and get each flow the
+  test reached, with its source and sink.
+  [Guide: security testing for Python](https://eyalsec.com/docs/python-security-testing)
+- [Atheris](https://github.com/google/atheris) - Coverage-guided fuzzing for
+  Python.
+- [Hypothesis](https://github.com/HypothesisWorks/hypothesis) - Property-based
+  testing for Python.
+- [Schemathesis](https://github.com/schemathesis/schemathesis) - Property-based
+  testing for OpenAPI and GraphQL APIs.
+- [ZAP](https://github.com/zaproxy/zaproxy) - Web application scanner.
+
+## Static analysis for Python
+
+- [Bandit](https://github.com/PyCQA/bandit) - Finds common security issues in
+  Python source.
+- [Semgrep](https://github.com/semgrep/semgrep) - Pattern-based code scanning
+  with Python rules.
+- [EyalSec Semgrep rules](https://github.com/EyalSec/semgrep-rules) - Request
+  data reaching SQL, shell commands, deserializers, file paths and outbound
+  URLs in Django, Flask and FastAPI.
+- [CodeQL](https://github.com/github/codeql) - Query-based code analysis with
+  Python support.
+
+## Secrets
+
+- [detect-secrets](https://github.com/Yelp/detect-secrets) - Finds secrets in
+  code before they are committed.
+- [Gitleaks](https://github.com/gitleaks/gitleaks) - Scans git history for
+  secrets.
+
+## Django, Flask and FastAPI security
+
+- [es-python](https://github.com/EyalSec/es-python) - Runs Django, Flask and
+  FastAPI apps unchanged (`es-python manage.py runserver`,
+  `es-python -m flask run`, `es-python -m uvicorn app:app`) and covers the
+  framework, the ORM and every installed package.
+- [Django security docs](https://docs.djangoproject.com/en/stable/topics/security/)
+- [OWASP Cheat Sheet Series](https://cheatsheetseries.owasp.org/) - Injection
+  prevention, deserialization and more.
+
+## Guides
+
+The [Python security guides](https://eyalsec.com/docs/python-security-guides):
+
+- [How to protect Python code](https://eyalsec.com/docs/protect-python-code)
+- [Runtime protection for Python](https://eyalsec.com/docs/python-runtime-protection)
+- [Taint tracking for Python](https://eyalsec.com/docs/python-taint-tracking)
+- [Python false positives and proof](https://eyalsec.com/docs/python-false-positives)
+- [Detect and block attacks on Python](https://eyalsec.com/docs/detect-attacks-python)
+- [Securing Python AI agents](https://eyalsec.com/docs/secure-python-ai-agents)
+- [Python supply chain at runtime](https://eyalsec.com/docs/python-supply-chain-runtime)
+- [Security testing for Python](https://eyalsec.com/docs/python-security-testing)
+- [Python security in production](https://eyalsec.com/docs/python-security-operations)
+
+## Practice targets
+
+- [vulnerable-python](https://github.com/EyalSec/vulnerable-python) - A
+  deliberately vulnerable Flask app, one source and one sink per endpoint.
+  Run it only in an isolated lab.
+- [Killercoda labs](https://github.com/EyalSec/killercoda-scenarios) - Attack
+  a vulnerable Python app in your browser, then read what was recorded.
+
+## License
+
+[CC0 1.0](LICENSE). To the extent possible under law, the authors have waived
+all copyright and related rights to this list.
