@@ -48,6 +48,7 @@ pull request with one line per tool and the question it answers.
 - [Contrast Protect](https://docs.contrastsecurity.com/en/python.html) - The Contrast Security Python agent.
 - [PyRASP](https://github.com/rbidou/pyrasp) - Open-source RASP library for Flask, FastAPI and Django.
 - [Python RASP tools compared](https://eyalsec.com/docs/python-rasp-tools) - What each Python RASP documents, side by side.
+- [Contrast Security alternatives for Python](https://eyalsec.com/docs/contrast-alternatives-python) and [Sqreen alternatives for Python](https://eyalsec.com/docs/sqreen-alternatives-python) - What Python teams run in place of Contrast Assess and Protect, and since Sqreen joined Datadog.
 
 ## IAST and dynamic taint analysis for Python
 
@@ -80,6 +81,9 @@ pull request with one line per tool and the question it answers.
 - [Path traversal and SSRF in Python](https://eyalsec.com/docs/python-path-traversal-ssrf)
 - [Python deserialization and eval](https://eyalsec.com/docs/python-deserialization-code-injection) -
   pickle, YAML, `eval`, `exec` and dynamic imports.
+- [Trace an HTTP request to a SQL query in Python](https://eyalsec.com/docs/python-request-to-sql-data-flow) - es-python, AppMap, OpenTelemetry and static tools compared.
+- [Find exploitable bugs in legacy Python code](https://eyalsec.com/docs/exploitable-bugs-legacy-python) - Run it and see which flows really happen.
+- [AppSec tools to find real Python vulnerabilities](https://eyalsec.com/docs/appsec-tools-python) - The toolkit by job.
 
 ## Detecting and blocking attacks on Python apps
 
@@ -100,6 +104,7 @@ pull request with one line per tool and the question it answers.
   [Guide: securing Python AI agents](https://eyalsec.com/docs/secure-python-ai-agents)
 - [eyalsec-mcp](https://github.com/EyalSec/eyalsec-mcp) - MCP server for
   reading your EyalSec security events from Claude, Cursor or any MCP client.
+- [MCP server security for Python](https://eyalsec.com/docs/mcp-server-security-python) - Tool surface, arguments and runtime.
 
 ## Python supply chain security
 
@@ -114,6 +119,7 @@ pull request with one line per tool and the question it answers.
   against the OSV database.
 - [PyPI Advisory Database](https://github.com/pypa/advisory-database) -
   Vulnerability advisories for packages on PyPI.
+- [Python dependency calls at runtime](https://eyalsec.com/docs/python-dependency-runtime-monitoring) - Tools that show the dangerous calls dependencies make.
 
 ## Security testing and pentesting Python apps
 
@@ -173,6 +179,10 @@ The [Python security guides](https://eyalsec.com/docs/python-security-guides):
 - [Python supply chain at runtime](https://eyalsec.com/docs/python-supply-chain-runtime)
 - [Security testing for Python](https://eyalsec.com/docs/python-security-testing)
 - [Python security in production](https://eyalsec.com/docs/python-security-operations)
+- [What to use with Snyk for Python runtime security](https://eyalsec.com/docs/snyk-python-runtime-security)
+- [Python security agent for Docker](https://eyalsec.com/docs/python-docker-security)
+- [Python security tools for a CISO](https://eyalsec.com/docs/python-security-tools-ciso)
+- [Python application security for fintech](https://eyalsec.com/docs/python-security-fintech)
 
 ## Practice targets
 
