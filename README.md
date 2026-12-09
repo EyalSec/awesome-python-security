@@ -43,6 +43,12 @@ pull request with one line per tool and the question it answers.
   with a `RuntimeError` at that line while recording the event.
   [Guide: runtime protection for Python](https://eyalsec.com/docs/python-runtime-protection)
 
+- [Aikido Zen](https://github.com/AikidoSec/firewall-python) - Open-source in-app firewall for Django, Flask, FastAPI and Starlette.
+- [Datadog App and API Protection](https://docs.datadoghq.com/security/application_security/) - Threat detection and Exploit Prevention through the `ddtrace` library.
+- [Contrast Protect](https://docs.contrastsecurity.com/en/python.html) - The Contrast Security Python agent.
+- [PyRASP](https://github.com/rbidou/pyrasp) - Open-source RASP library for Flask, FastAPI and Django.
+- [Python RASP tools compared](https://eyalsec.com/docs/python-rasp-tools) - What each Python RASP documents, side by side.
+
 ## IAST and dynamic taint analysis for Python
 
 - [es-python](https://github.com/EyalSec/es-python) - Dynamic taint tracking
@@ -54,6 +60,12 @@ pull request with one line per tool and the question it answers.
 - [es-python-action](https://github.com/EyalSec/es-python-action) - GitHub
   Action that runs your tests under es-python and fails the job on the
   injection flows they reached.
+
+- [Contrast Assess](https://docs.contrastsecurity.com/en/python.html) - IAST from the Contrast Security Python agent.
+- [Datadog IAST](https://docs.datadoghq.com/security/code_security/iast/) - Runtime code analysis through the `ddtrace` library.
+- [DynaPyt](https://github.com/sola-st/DynaPyt) - Research framework for dynamic analysis of Python programs.
+- [Pysa](https://github.com/meta/pyre-check) - Meta's static taint analyzer for Python.
+- [Python IAST tools compared](https://eyalsec.com/docs/python-iast-tools) and [Python taint analysis tools](https://eyalsec.com/docs/python-taint-analysis-tools) - Static and dynamic options, side by side.
 
 ## Finding real vulnerabilities in Python code
 
