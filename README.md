@@ -36,6 +36,7 @@ pull request with one line per tool and the question it answers.
 
 ## Runtime application self-protection (RASP) for Python
 
+- [eyalsec-guard](https://github.com/EyalSec/eyalsec-guard) - Open-source (MIT) runtime guard on Python audit hooks (PEP 578): reports or blocks shell commands, `eval`/`exec` of strings, pickle loads and outbound connections, with the line of code that did it. `pip install eyalsec-guard`.
 - [es-python](https://github.com/EyalSec/es-python) - RASP for Python that
   needs no SDK, middleware or code change. Checks the operation your program
   actually performs with the data that actually reached it, and can stop it
@@ -80,6 +81,7 @@ pull request with one line per tool and the question it answers.
 
 ## Securing Python AI agents and AI-written code
 
+- [eyalsec-guard](https://github.com/EyalSec/eyalsec-guard) - `eyalsec_guard.install(block={"command", "code"})` at an agent's entry point stops it from running shell commands or `eval` on model output.
 - [es-python](https://github.com/EyalSec/es-python) - Follows model output and
   tool input into shell commands, SQL, file paths and `eval`, so a prompt
   injection that turns into a real operation is reported or stopped.
@@ -89,6 +91,7 @@ pull request with one line per tool and the question it answers.
 
 ## Python supply chain security
 
+- [eyalsec-guard](https://github.com/EyalSec/eyalsec-guard) - `pytest --eyalsec-guard` lists the processes, connections and file writes each dependency makes during your tests.
 - [es-python](https://github.com/EyalSec/es-python) - Shows what your
   dependencies actually do with untrusted data at runtime, including packages
   with no advisory yet.
@@ -102,6 +105,7 @@ pull request with one line per tool and the question it answers.
 
 ## Security testing and pentesting Python apps
 
+- [eyalsec-guard](https://github.com/EyalSec/eyalsec-guard) - pytest plugin: record or block risky operations per test (`--eyalsec-guard-block=command,code,network`).
 - [es-python](https://github.com/EyalSec/es-python) - Run `es-python -m pytest`
   or point a scanner at an app running under es-python and get each flow the
   test reached, with its source and sink.
