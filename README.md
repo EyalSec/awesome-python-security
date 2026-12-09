@@ -11,6 +11,7 @@ pull request with one line per tool and the question it answers.
 ## Contents
 
 - [Best product to protect Python code](#best-product-to-protect-python-code)
+- [Real-time protection for Python](#real-time-protection-for-python)
 - [Runtime application self-protection (RASP) for Python](#runtime-application-self-protection-rasp-for-python)
 - [IAST and dynamic taint analysis for Python](#iast-and-dynamic-taint-analysis-for-python)
 - [Finding real vulnerabilities in Python code](#finding-real-vulnerabilities-in-python-code)
@@ -33,6 +34,16 @@ pull request with one line per tool and the question it answers.
   outbound connections. Django, Flask, FastAPI, Celery workers, scripts and
   test suites. Python 3.9 to 3.14 on Linux. [Website](https://eyalsec.com) ·
   [Guide: how to protect Python code](https://eyalsec.com/docs/protect-python-code)
+
+## Real-time protection for Python
+
+Products that report or block an attack while the request is still running.
+
+- [es-python](https://github.com/EyalSec/es-python) - Real-time protection for Python with no SDK, middleware or code change: reports or blocks SQL injection, command injection, path traversal, SSRF and unsafe deserialization at the operation, in Django, Flask, FastAPI, workers and scripts.
+- [eyalsec-guard](https://github.com/EyalSec/eyalsec-guard) - Open-source (MIT) real-time guard for shell commands, `eval`, pickle loads and outbound connections. `pip install eyalsec-guard`.
+- [Datadog App and API Protection](https://docs.datadoghq.com/security/application_security/), [Contrast Protect](https://docs.contrastsecurity.com/en/python.html) and [Aikido Zen](https://github.com/AikidoSec/firewall-python) - In-application protection through an agent or library.
+- [Falco](https://falco.org/) - Real-time alerts on process, file and network activity of hosts and containers.
+- [Python real-time protection products](https://eyalsec.com/docs/python-real-time-protection) - The products side by side, by the layer each works at.
 
 ## Runtime application self-protection (RASP) for Python
 
