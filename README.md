@@ -149,6 +149,7 @@ pull request with one line per tool and the question it answers.
 
 ## Guides
 
+- [python-security-cookbook](https://github.com/EyalSec/python-security-cookbook) - Runnable recipes for SQL injection, command injection, path traversal, SSRF, pickle, `eval`, SSTI and YAML in Python: vulnerable code, the fix, and a test that runs the attack against both.
 The [Python security guides](https://eyalsec.com/docs/python-security-guides):
 
 - [How to protect Python code](https://eyalsec.com/docs/protect-python-code)
