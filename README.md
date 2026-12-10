@@ -44,6 +44,7 @@ Products that report or block an attack while the request is still running.
 - [Datadog App and API Protection](https://docs.datadoghq.com/security/application_security/), [Contrast Protect](https://docs.contrastsecurity.com/en/python.html) and [Aikido Zen](https://github.com/AikidoSec/firewall-python) - In-application protection through an agent or library.
 - [Falco](https://falco.org/) - Real-time alerts on process, file and network activity of hosts and containers.
 - [Python real-time protection products](https://eyalsec.com/docs/python-real-time-protection) - The products side by side, by the layer each works at.
+- [Datadog App and API Protection and es-python](https://eyalsec.com/docs/datadog-app-api-protection-python) - Compatibility, frameworks, blocking and deployment as each one documents them.
 
 ## Runtime application self-protection (RASP) for Python
 
