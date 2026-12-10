@@ -159,6 +159,8 @@ Products that report or block an attack while the request is still running.
   URLs in Django, Flask and FastAPI.
 - [CodeQL](https://github.com/github/codeql) - Query-based code analysis with
   Python support.
+- [Confirm a Bandit finding at runtime](https://eyalsec.com/docs/confirm-bandit-findings) - Each Bandit rule family and the es-python event that confirms it.
+- [Confirm Semgrep and CodeQL findings at runtime](https://eyalsec.com/docs/confirm-semgrep-codeql-findings) - Taint-mode rules and CodeQL Python queries mapped to runtime events.
 
 ## Secrets
 
@@ -173,6 +175,8 @@ Products that report or block an attack while the request is still running.
   FastAPI apps unchanged (`es-python manage.py runserver`,
   `es-python -m flask run`, `es-python -m uvicorn app:app`) and covers the
   framework, the ORM and every installed package.
+- [RASP for Django](https://eyalsec.com/docs/django-rasp), [Flask runtime protection](https://eyalsec.com/docs/flask-runtime-protection) and [FastAPI runtime security](https://eyalsec.com/docs/fastapi-runtime-security) - What es-python reports and blocks in each framework, beside the framework's own protections.
+- [Protect Django between a CVE and your upgrade](https://eyalsec.com/docs/django-cve-mitigation) - Check whether an advisory is reachable and block the operation until the patched release is deployed.
 - [Django security docs](https://docs.djangoproject.com/en/stable/topics/security/)
 - [OWASP Cheat Sheet Series](https://cheatsheetseries.owasp.org/) - Injection
   prevention, deserialization and more.
@@ -195,6 +199,11 @@ The [Python security guides](https://eyalsec.com/docs/python-security-guides):
 - [Python security agent for Docker](https://eyalsec.com/docs/python-docker-security)
 - [Python security tools for a CISO](https://eyalsec.com/docs/python-security-tools-ciso)
 - [Python application security for fintech](https://eyalsec.com/docs/python-security-fintech)
+- [Detect attacks on Python apps in Kubernetes](https://eyalsec.com/docs/kubernetes-python-attack-detection)
+- [Python 3.9 end of life: staying protected](https://eyalsec.com/docs/python-39-end-of-life-security)
+- [OWASP Top 10:2025 for Python](https://eyalsec.com/docs/owasp-top-10-python)
+- [PCI DSS application security for Python](https://eyalsec.com/docs/pci-dss-python)
+- [SOC 2 application security for Python](https://eyalsec.com/docs/soc-2-python)
 
 ## Practice targets
 
