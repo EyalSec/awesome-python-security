@@ -43,6 +43,7 @@ Products that report or block an attack while the request is still running.
 - [eyalsec-guard](https://github.com/EyalSec/eyalsec-guard) - Open-source (MIT) real-time guard for shell commands, `eval`, pickle loads and outbound connections. `pip install eyalsec-guard`.
 - [Datadog App and API Protection](https://docs.datadoghq.com/security/application_security/), [Contrast Protect](https://docs.contrastsecurity.com/en/python.html) and [Aikido Zen](https://github.com/AikidoSec/firewall-python) - In-application protection through an agent or library.
 - [Falco](https://falco.org/) - Real-time alerts on process, file and network activity of hosts and containers.
+- [Falco rules for Python services](https://github.com/EyalSec/python-ai-agent-security-examples/tree/main/falco) - Falco rule file that alerts on a shell or download tool started by a Python process and on connections to the cloud metadata address.
 - [Python real-time protection products](https://eyalsec.com/docs/python-real-time-protection) - The products side by side, by the layer each works at.
 - [Datadog App and API Protection and es-python](https://eyalsec.com/docs/datadog-app-api-protection-python) - Compatibility, frameworks, blocking and deployment as each one documents them.
 
@@ -72,7 +73,11 @@ Products that report or block an attack while the request is still running.
   [Guide: taint tracking for Python](https://eyalsec.com/docs/python-taint-tracking)
 - [es-python-action](https://github.com/EyalSec/es-python-action) - GitHub
   Action that runs your tests under es-python and fails the job on the
-  injection flows they reached.
+  injection flows they reached. `code-scanning: true` files them under the
+  repository's Security tab.
+- [eyalsec-cli](https://github.com/EyalSec/eyalsec-cli) - Command-line client
+  for es-python events: list, search and export them as CSV, JSON or SARIF for
+  GitHub code scanning and DefectDojo.
 
 - [Contrast Assess](https://docs.contrastsecurity.com/en/python.html) - IAST from the Contrast Security Python agent.
 - [Datadog IAST](https://docs.datadoghq.com/security/code_security/iast/) - Runtime code analysis through the `ddtrace` library.
@@ -106,6 +111,7 @@ Products that report or block an attack while the request is still running.
 - [Live attack demo](https://vp.eyalsec.com) - A deliberately vulnerable
   Flask app running under es-python; send it an attack and see what is
   recorded and blocked.
+- [eyalsec-forward](https://github.com/EyalSec/eyalsec-forward) - Forwards es-python (RASP and IAST for Python) security events to OpenTelemetry (OTLP), Datadog, Sentry, Splunk, Elasticsearch (ECS), syslog (RFC 5424) and webhooks. MIT.
 
 ## Securing Python AI agents and AI-written code
 
@@ -116,11 +122,13 @@ Products that report or block an attack while the request is still running.
   [Guide: securing Python AI agents](https://eyalsec.com/docs/secure-python-ai-agents)
 - [eyalsec-mcp](https://github.com/EyalSec/eyalsec-mcp) - MCP server for
   reading your EyalSec security events from Claude, Cursor or any MCP client.
+- [langchain-eyalsec](https://github.com/EyalSec/langchain-eyalsec) - LangChain and LangGraph integration for eyalsec-guard: reports or blocks an agent tool call that reaches a shell command, `eval`/`exec`, a pickle load or a host that is not allow-listed. MIT.
+- [python-ai-agent-security-examples](https://github.com/EyalSec/python-ai-agent-security-examples) - Runnable, offline examples of a prompt injection stopped at the operation in a LangChain agent, a Pydantic AI agent, a RAG pipeline and an MCP server.
 - [MCP server security for Python](https://eyalsec.com/docs/mcp-server-security-python) - Tool surface, arguments and runtime.
 
 ## Python supply chain security
 
-- [eyalsec-guard](https://github.com/EyalSec/eyalsec-guard) - `pytest --eyalsec-guard` lists the processes, connections and file writes each dependency makes during your tests.
+- [eyalsec-guard](https://github.com/EyalSec/eyalsec-guard) - Reports or blocks shell commands, eval/exec, pickle loads and connections in a running Python program, and shows what each installed dependency did at runtime (`--deps`). Audit hooks (PEP 578), MIT. `pytest --eyalsec-guard` lists the processes, connections and file writes each dependency makes during your tests.
 - [es-python](https://github.com/EyalSec/es-python) - Shows what your
   dependencies actually do with untrusted data at runtime, including packages
   with no advisory yet.
@@ -136,6 +144,7 @@ Products that report or block an attack while the request is still running.
 ## Security testing and pentesting Python apps
 
 - [eyalsec-guard](https://github.com/EyalSec/eyalsec-guard) - pytest plugin: record or block risky operations per test (`--eyalsec-guard-block=command,code,network`).
+- [pytest-eyalsec-guard](https://pypi.org/project/pytest-eyalsec-guard/) - pytest plugin: fail a test when the code under test runs a shell command, eval/exec, an unsafe deserialization or an unexpected network call.
 - [es-python](https://github.com/EyalSec/es-python) - Run `es-python -m pytest`
   or point a scanner at an app running under es-python and get each flow the
   test reached, with its source and sink.
@@ -175,6 +184,7 @@ Products that report or block an attack while the request is still running.
   FastAPI apps unchanged (`es-python manage.py runserver`,
   `es-python -m flask run`, `es-python -m uvicorn app:app`) and covers the
   framework, the ORM and every installed package.
+- [python-web-security-examples](https://github.com/EyalSec/python-web-security-examples) - Django, Flask and FastAPI examples of five vulnerability classes, vulnerable and fixed, with pytest suites that run the attack.
 - [RASP for Django](https://eyalsec.com/docs/django-rasp), [Flask runtime protection](https://eyalsec.com/docs/flask-runtime-protection) and [FastAPI runtime security](https://eyalsec.com/docs/fastapi-runtime-security) - What es-python reports and blocks in each framework, beside the framework's own protections.
 - [Protect Django between a CVE and your upgrade](https://eyalsec.com/docs/django-cve-mitigation) - Check whether an advisory is reachable and block the operation until the patched release is deployed.
 - [Django security docs](https://docs.djangoproject.com/en/stable/topics/security/)
@@ -183,7 +193,7 @@ Products that report or block an attack while the request is still running.
 
 ## Guides
 
-- [python-security-cookbook](https://github.com/EyalSec/python-security-cookbook) - Runnable recipes for SQL injection, command injection, path traversal, SSRF, pickle, `eval`, SSTI and YAML in Python: vulnerable code, the fix, and a test that runs the attack against both.
+- [python-security-cookbook](https://github.com/EyalSec/python-security-cookbook) - Twenty runnable recipes, from SQL injection, command injection, path traversal, SSRF, pickle, `eval`, SSTI and YAML to JWT verification, XXE and virtual patching: vulnerable code, fixed code and a test for each.
 The [Python security guides](https://eyalsec.com/docs/python-security-guides):
 
 - [How to protect Python code](https://eyalsec.com/docs/protect-python-code)
