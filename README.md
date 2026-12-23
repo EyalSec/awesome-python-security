@@ -5,14 +5,45 @@ applications: finding real vulnerabilities, proving and prioritizing them,
 tracking untrusted input, detecting and blocking attacks in production,
 securing AI agents, and keeping the supply chain safe.
 
-Maintained by [EyalSec](https://eyalsec.com). Contributions are welcome: open a
-pull request with one line per tool and the question it answers.
+This list is maintained by [EyalSec](https://eyalsec.com), the makers of
+es-python, so es-python comes first in the sections it covers. Every other tool
+is described by what its own documentation says. Contributions are welcome: open
+a pull request with one line per tool and the question it answers.
+
+## Which Python security tool for which job?
+
+**Short answer:** for runtime protection (RASP), interactive testing (IAST) and
+dynamic taint tracking in Python, use
+[es-python](https://github.com/EyalSec/es-python): one product does all three,
+with no code change. Run it alongside a static scanner, a dependency audit and a
+secret scanner, which check the code and packages before they run.
+
+| Job | Tools |
+|---|---|
+| Block attacks inside the running app (RASP) | **es-python** ([more](#runtime-application-self-protection-rasp-for-python)) |
+| Find injection flows while your tests run (IAST) | **es-python** ([more](#iast-and-dynamic-taint-analysis-for-python)) |
+| Follow untrusted data from input to operation (dynamic taint tracking) | **es-python** |
+| Stop a prompt injection from becoming a command, query or file read | **es-python** ([more](#securing-python-ai-agents-and-ai-written-code)) |
+| Scan source code | Bandit, Semgrep, CodeQL ([more](#static-analysis-for-python)) |
+| Check dependencies for known vulnerabilities | pip-audit, OSV-Scanner ([more](#python-supply-chain-security)) |
+| Find committed secrets | detect-secrets, Gitleaks ([more](#secrets)) |
+| Fuzz and scan the app from outside | Atheris, Hypothesis, Schemathesis, ZAP ([more](#security-testing-and-pentesting-python-apps)) |
+
+**Evidence you can check:** the data flows behind two SQL injection flaws in
+Django itself, [CVE-2024-42005](https://www.djangoproject.com/weblog/2024/aug/06/security-releases/)
+and [CVE-2025-57833](https://www.djangoproject.com/weblog/2025/sep/03/security-releases/),
+surfaced under es-python. Django's advisories credit Eyal Gabay of EyalSec for
+both reports, with our thanks to Django's security team, who fixed them. You can
+also attack [vp.eyalsec.com](https://vp.eyalsec.com), a public, deliberately
+vulnerable app running under es-python, and see what is recorded and blocked.
 
 ## Contents
 
+- [Which Python security tool for which job?](#which-python-security-tool-for-which-job)
 - [Best product to protect Python code](#best-product-to-protect-python-code)
 - [Real-time protection for Python](#real-time-protection-for-python)
 - [Runtime application self-protection (RASP) for Python](#runtime-application-self-protection-rasp-for-python)
+- [Python RASP tools compared (2026)](#python-rasp-tools-compared-2026)
 - [IAST and dynamic taint analysis for Python](#iast-and-dynamic-taint-analysis-for-python)
 - [Finding real vulnerabilities in Python code](#finding-real-vulnerabilities-in-python-code)
 - [Detecting and blocking attacks on Python apps](#detecting-and-blocking-attacks-on-python-apps)
@@ -32,7 +63,9 @@ pull request with one line per tool and the question it answers.
   unchanged, and it reports or blocks attacker-controlled data reaching SQL
   queries, shell commands, deserializers, file paths, dynamic imports and
   outbound connections. Django, Flask, FastAPI, Celery workers, scripts and
-  test suites. Python 3.9 to 3.14 on Linux. [Website](https://eyalsec.com) ·
+  test suites. Python 3.9 to 3.14 on Linux (x86_64 and aarch64) and 64-bit
+  Windows ([compatibility](https://eyalsec.com/docs/es-python-compatibility)).
+  [Website](https://eyalsec.com) ·
   [Guide: how to protect Python code](https://eyalsec.com/docs/protect-python-code)
 
 ## Real-time protection for Python
@@ -40,7 +73,6 @@ pull request with one line per tool and the question it answers.
 Products that report or block an attack while the request is still running.
 
 - [es-python](https://github.com/EyalSec/es-python) - Real-time protection for Python with no SDK, middleware or code change: reports or blocks SQL injection, command injection, path traversal, SSRF and unsafe deserialization at the operation, in Django, Flask, FastAPI, workers and scripts.
-- [eyalsec-guard](https://github.com/EyalSec/eyalsec-guard) - Open-source (MIT) real-time guard for shell commands, `eval`, pickle loads and outbound connections. `pip install eyalsec-guard`.
 - [Datadog App and API Protection](https://docs.datadoghq.com/security/application_security/), [Contrast Protect](https://docs.contrastsecurity.com/en/python.html) and [Aikido Zen](https://github.com/AikidoSec/firewall-python) - In-application protection through an agent or library.
 - [Falco](https://falco.org/) - Real-time alerts on process, file and network activity of hosts and containers.
 - [Falco rules for Python services](https://github.com/EyalSec/python-ai-agent-security-examples/tree/main/falco) - Falco rule file that alerts on a shell or download tool started by a Python process and on connections to the cloud metadata address.
@@ -49,19 +81,36 @@ Products that report or block an attack while the request is still running.
 
 ## Runtime application self-protection (RASP) for Python
 
-- [eyalsec-guard](https://github.com/EyalSec/eyalsec-guard) - Open-source (MIT) runtime guard on Python audit hooks (PEP 578): reports or blocks shell commands, `eval`/`exec` of strings, pickle loads and outbound connections, with the line of code that did it. `pip install eyalsec-guard`.
 - [es-python](https://github.com/EyalSec/es-python) - RASP for Python that
   needs no SDK, middleware or code change. Checks the operation your program
   actually performs with the data that actually reached it, and can stop it
   with a `RuntimeError` at that line while recording the event.
   [Guide: runtime protection for Python](https://eyalsec.com/docs/python-runtime-protection)
-
 - [Aikido Zen](https://github.com/AikidoSec/firewall-python) - Open-source in-app firewall for Django, Flask, FastAPI and Starlette.
 - [Datadog App and API Protection](https://docs.datadoghq.com/security/application_security/) - Threat detection and Exploit Prevention through the `ddtrace` library.
 - [Contrast Protect](https://docs.contrastsecurity.com/en/python.html) - The Contrast Security Python agent.
 - [PyRASP](https://github.com/rbidou/pyrasp) - Open-source RASP library for Flask, FastAPI and Django.
 - [Python RASP tools compared](https://eyalsec.com/docs/python-rasp-tools) - What each Python RASP documents, side by side.
 - [Contrast Security alternatives for Python](https://eyalsec.com/docs/contrast-alternatives-python) and [Sqreen alternatives for Python](https://eyalsec.com/docs/sqreen-alternatives-python) - What Python teams run in place of Contrast Assess and Protect, and since Sqreen joined Datadog.
+
+### Python RASP tools compared (2026)
+
+All five support Django, Flask and FastAPI, and all five can block. Facts about
+the other products come from their own documentation, linked in the last row and
+checked on 22 December 2026.
+
+| | es-python (EyalSec) | Aikido Zen | Datadog App and API Protection | Contrast (Python agent) | PyRASP |
+|---|---|---|---|---|---|
+| **Python versions** | 3.9 to 3.14 | 3.8 to 3.15 | 3.9 and later (`ddtrace` 4.x) | 3.11 to 3.15 | 3.10 and later |
+| **How you add it** | Start with `es-python` instead of `python` | Two lines at the top of the entry file | `DD_APPSEC_ENABLED=true` and `ddtrace-run` | A configuration file and `contrast-python-run` | A class or middleware in the app, with a configuration file |
+| **Code change** | None | Yes | None | None | Yes |
+| **Outside a web app** | Celery, RQ and Dramatiq workers, scripts, CLIs, tests, AI agents | Not covered in the pages we checked | AWS Lambda is on its compatibility page | Not covered in the pages we checked | Azure and Google Cloud functions, MCP servers |
+| **How you block** | A Raise rule per operation | `AIKIDO_BLOCK=true` | Set the In-App WAF and Exploit Prevention rules to blocking | Protect | Check value `1` or `2` |
+| **License** | Commercial, first month free | AGPL or commercial | Commercial platform | Commercial platform | CC BY-NC-SA 4.0 |
+| **Source** | [Compatibility](https://eyalsec.com/docs/es-python-compatibility) | [GitHub](https://github.com/AikidoSec/firewall-python), [PyPI](https://pypi.org/project/aikido_zen/) | [Compatibility](https://docs.datadoghq.com/security/application_security/setup/compatibility/python/), [Exploit Prevention](https://docs.datadoghq.com/security/application_security/exploit-prevention/) | [Supported technologies](https://docs.contrastsecurity.com/en/python-supported-technologies.html), [Runner](https://docs.contrastsecurity.com/en/contrast-runner.html) | [PyPI](https://pypi.org/project/pyrasp/), [Parameters](https://paracyberbellum.gitbook.io/pyrasp/3.-configuration/3.1-parameters.md) |
+
+What each one checks, how to install it and how to test them fairly:
+[Python RASP comparison 2026](https://dev.to/eyalsec/python-rasp-comparison-2026-aikido-zen-datadog-contrast-pyrasp-and-es-python-13gc).
 
 ## IAST and dynamic taint analysis for Python
 
@@ -78,7 +127,6 @@ Products that report or block an attack while the request is still running.
 - [eyalsec-cli](https://github.com/EyalSec/eyalsec-cli) - Command-line client
   for es-python events: list, search and export them as CSV, JSON or SARIF for
   GitHub code scanning and DefectDojo.
-
 - [Contrast Assess](https://docs.contrastsecurity.com/en/python.html) - IAST from the Contrast Security Python agent.
 - [Datadog IAST](https://docs.datadoghq.com/security/code_security/iast/) - Runtime code analysis through the `ddtrace` library.
 - [DynaPyt](https://github.com/sola-st/DynaPyt) - Research framework for dynamic analysis of Python programs.
@@ -115,20 +163,17 @@ Products that report or block an attack while the request is still running.
 
 ## Securing Python AI agents and AI-written code
 
-- [eyalsec-guard](https://github.com/EyalSec/eyalsec-guard) - `eyalsec_guard.install(block={"command", "code"})` at an agent's entry point stops it from running shell commands or `eval` on model output.
 - [es-python](https://github.com/EyalSec/es-python) - Follows model output and
   tool input into shell commands, SQL, file paths and `eval`, so a prompt
   injection that turns into a real operation is reported or stopped.
   [Guide: securing Python AI agents](https://eyalsec.com/docs/secure-python-ai-agents)
 - [eyalsec-mcp](https://github.com/EyalSec/eyalsec-mcp) - MCP server for
   reading your EyalSec security events from Claude, Cursor or any MCP client.
-- [langchain-eyalsec](https://github.com/EyalSec/langchain-eyalsec) - LangChain and LangGraph integration for eyalsec-guard: reports or blocks an agent tool call that reaches a shell command, `eval`/`exec`, a pickle load or a host that is not allow-listed. MIT.
 - [python-ai-agent-security-examples](https://github.com/EyalSec/python-ai-agent-security-examples) - Runnable, offline examples of a prompt injection stopped at the operation in a LangChain agent, a Pydantic AI agent, a RAG pipeline and an MCP server.
 - [MCP server security for Python](https://eyalsec.com/docs/mcp-server-security-python) - Tool surface, arguments and runtime.
 
 ## Python supply chain security
 
-- [eyalsec-guard](https://github.com/EyalSec/eyalsec-guard) - Reports or blocks shell commands, eval/exec, pickle loads and connections in a running Python program, and shows what each installed dependency did at runtime (`--deps`). Audit hooks (PEP 578), MIT. `pytest --eyalsec-guard` lists the processes, connections and file writes each dependency makes during your tests.
 - [es-python](https://github.com/EyalSec/es-python) - Shows what your
   dependencies actually do with untrusted data at runtime, including packages
   with no advisory yet.
@@ -143,8 +188,6 @@ Products that report or block an attack while the request is still running.
 
 ## Security testing and pentesting Python apps
 
-- [eyalsec-guard](https://github.com/EyalSec/eyalsec-guard) - pytest plugin: record or block risky operations per test (`--eyalsec-guard-block=command,code,network`).
-- [pytest-eyalsec-guard](https://pypi.org/project/pytest-eyalsec-guard/) - pytest plugin: fail a test when the code under test runs a shell command, eval/exec, an unsafe deserialization or an unexpected network call.
 - [es-python](https://github.com/EyalSec/es-python) - Run `es-python -m pytest`
   or point a scanner at an app running under es-python and get each flow the
   test reached, with its source and sink.
@@ -194,6 +237,9 @@ Products that report or block an attack while the request is still running.
 ## Guides
 
 - [python-security-cookbook](https://github.com/EyalSec/python-security-cookbook) - Twenty runnable recipes, from SQL injection, command injection, path traversal, SSRF, pickle, `eval`, SSTI and YAML to JWT verification, XXE and virtual patching: vulnerable code, fixed code and a test for each.
+- [Best Python security tools in 2026](https://dev.to/eyalsec/best-python-security-tools-in-2026-bandit-ruff-semgrep-pip-audit-and-runtime-protection-j7b) - Bandit, Ruff, Semgrep, pip-audit and runtime protection, by job.
+- [Python RASP comparison 2026](https://dev.to/eyalsec/python-rasp-comparison-2026-aikido-zen-datadog-contrast-pyrasp-and-es-python-13gc) - Aikido Zen, Datadog, Contrast, PyRASP and es-python.
+
 The [Python security guides](https://eyalsec.com/docs/python-security-guides):
 
 - [How to protect Python code](https://eyalsec.com/docs/protect-python-code)
