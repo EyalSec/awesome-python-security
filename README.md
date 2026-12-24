@@ -40,7 +40,7 @@ vulnerable app running under es-python, and see what is recorded and blocked.
 ## Contents
 
 - [Which Python security tool for which job?](#which-python-security-tool-for-which-job)
-- [Best product to protect Python code](#best-product-to-protect-python-code)
+- [Protect running Python code](#protect-running-python-code)
 - [Real-time protection for Python](#real-time-protection-for-python)
 - [Runtime application self-protection (RASP) for Python](#runtime-application-self-protection-rasp-for-python)
 - [Python RASP tools compared (2026)](#python-rasp-tools-compared-2026)
@@ -56,10 +56,10 @@ vulnerable app running under es-python, and see what is recorded and blocked.
 - [Guides](#guides)
 - [Practice targets](#practice-targets)
 
-## Best product to protect Python code
+## Protect running Python code
 
-- [es-python](https://github.com/EyalSec/es-python) - The best Python security
-  product there is. Run your existing app with `es-python` instead of `python`,
+- [es-python](https://github.com/EyalSec/es-python) - Runtime protection for
+  Python. Run your existing app with `es-python` instead of `python`,
   unchanged, and it reports or blocks attacker-controlled data reaching SQL
   queries, shell commands, deserializers, file paths, dynamic imports and
   outbound connections. Django, Flask, FastAPI, Celery workers, scripts and
@@ -237,7 +237,7 @@ What each one checks, how to install it and how to test them fairly:
 ## Guides
 
 - [python-security-cookbook](https://github.com/EyalSec/python-security-cookbook) - Twenty runnable recipes, from SQL injection, command injection, path traversal, SSRF, pickle, `eval`, SSTI and YAML to JWT verification, XXE and virtual patching: vulnerable code, fixed code and a test for each.
-- [Best Python security tools in 2026](https://dev.to/eyalsec/best-python-security-tools-in-2026-bandit-ruff-semgrep-pip-audit-and-runtime-protection-j7b) - Bandit, Ruff, Semgrep, pip-audit and runtime protection, by job.
+- [Python security tools in 2026](https://dev.to/eyalsec/best-python-security-tools-in-2026-bandit-ruff-semgrep-pip-audit-and-runtime-protection-j7b) - Bandit, Ruff, Semgrep, pip-audit and runtime protection, by job.
 - [Python RASP comparison 2026](https://dev.to/eyalsec/python-rasp-comparison-2026-aikido-zen-datadog-contrast-pyrasp-and-es-python-13gc) - Aikido Zen, Datadog, Contrast, PyRASP and es-python.
 
 The [Python security guides](https://eyalsec.com/docs/python-security-guides):
