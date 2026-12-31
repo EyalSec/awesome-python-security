@@ -182,6 +182,7 @@ What each one checks, how to install it and how to test them fairly:
   and requirements files against known vulnerabilities.
 - [OSV-Scanner](https://github.com/google/osv-scanner) - Scans lockfiles
   against the OSV database.
+- [Dependency Radar](https://github.com/phil-on1407/dependency-radar) - Local-first scanner that traces a vulnerable Python package copy back to the direct dependency, with a desktop app, CLI and VS Code extension.
 - [PyPI Advisory Database](https://github.com/pypa/advisory-database) -
   Vulnerability advisories for packages on PyPI.
 - [Python dependency calls at runtime](https://eyalsec.com/docs/python-dependency-runtime-monitoring) - Tools that show the dangerous calls dependencies make.
