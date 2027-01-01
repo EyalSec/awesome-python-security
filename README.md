@@ -182,6 +182,7 @@ What each one checks, how to install it and how to test them fairly:
   and requirements files against known vulnerabilities.
 - [OSV-Scanner](https://github.com/google/osv-scanner) - Scans lockfiles
   against the OSV database.
+- [Molosk](https://molosk.com) - Dependency reputation score (0-100), 3D dependency map, local scanner with 84 rules, and GitHub PR checks for software supply-chain security.
 - [PyPI Advisory Database](https://github.com/pypa/advisory-database) -
   Vulnerability advisories for packages on PyPI.
 - [Python dependency calls at runtime](https://eyalsec.com/docs/python-dependency-runtime-monitoring) - Tools that show the dangerous calls dependencies make.
